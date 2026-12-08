@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}إدارة المعامل والفروع — Labcare{% endblock %}
+
+{% block topbar_title %}إدارة المعامل والفروع{% endblock %}
+{% block topbar_sub %}التحكم في بيانات المعمل الرئيسي وقائمة الفروع التابعة له{% endblock %}
+
+{% block topbar_actions %}
+<a href="{{ url_for('laboratory.create_branch') }}" class="btn btn-primary" style="height: 38px;">
+  <i data-lucide="plus-circle"></i>
+  إضافة فرع جديد
+</a>
+{% endblock %}
+
+{% block content %}
+
+<!-- 1. إحصائيات سريعة -->
+<div class="ts-stats-strip" style="margin-bottom: 24px;">
+  <div class="ts-stat-pill">
+    <div class="ts-stat-pill-icon si-blue"><i data-lucide="building-2"></i></div>
+    <div>
+      <div class="ts-stat-pill-value">{{ lab.name if lab else 'Labcare' }}</div>
+      <div class="ts-stat-pill-label">المعمل الرئيسي</div>
+    </div>
+  </div>
+  <div class="ts-stat-pill">
+    <div class="ts-stat-pill-icon si-purple"><i data-lucide="map-pin"></i></div>
+    <div>
+      <div class="ts-stat-pill-value">{{ branches|length }}</div>
+      <div class="ts-stat-pill-label">إجمالي الفروع النشطة</div>
+    </div>
+  </div>
+  <div class="ts-stat-pill">
+    <div class="ts-stat-pill-icon si-green"><i data-lucide="test-tube-2"></i></div>
+    <div>
+      <div class="ts-stat-pill-value">{{ lab.lab_services|length if lab else 142 }}</div>
+      <div class="ts-stat-pill-label">إجمالي التحاليل المتاحة</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. كارت بيانات المعمل الرئيسي (Main Laboratory Info & Edit) -->
+<div class="section-card" style="margin-bottom: 28px; border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px; padding: 20px 24px; background: #ffffff;">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
+    
+    <div style="display: flex; gap: 16px; align-items: center;">
+      <div style="width: 52px; height: 52px; border-radius: 12px; background: rgba(37, 99, 235, 0.1); color: #2563eb; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+        <i data-lucide="building-2" style="width: 28px; height: 28px;"></i>
+      </div>
+      <div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--navy-900, #0f172a); margin: 0;">
+            {{ lab.name if lab else 'Labcare' }}
+          </h3>
+          <span class="status-chip active" style="font-size: 0.75rem;">المعمل الرئيسي</span>
+        </div>
+        <p style="margin: 4px 0 0 0; color: var(--ink-500, #64748b); font-size: 0.9rem;">
+          <i data-lucide="map-pin" style="width: 14px; height: 14px; vertical-align: middle;"></i>
+          المقر والمدينة: <strong>{{ lab.location if lab else 'غير محدد' }}</strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- زر تعديل المعمل الرئيسي -->
+    <div>
+      {% if lab %}
+      <a href="{{ url_for('laboratory.edit_laboratory', lab_id=lab.id) }}" class="btn btn-outline" style="font-weight: 600; display: flex; align-items: center; gap: 8px;">
+        <i data-lucide="edit-3"></i>
+        تعديل بيانات المعمل الرئيسي
+      </a>
+      {% endif %}
+    </div>
+
+  </div>
+
+  {% if lab and lab.description %}
+  <div style="margin-top: 14px; padding-top: 14px; border-top: 1px dashed #e2e8f0; color: #475569; font-size: 0.88rem; line-height: 1.6;">
+    <strong style="color: #1e293b;">وصف المعمل وملاحظاته للذكاء الاصطناعي:</strong>
+    <p style="margin: 4px 0 0 0;">{{ lab.description }}</p>
+  </div>
+  {% endif %}
+</div>
+
+<!-- 3. جدول فروع المعمل -->
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+  <h4 style="font-size: 1.1rem; font-weight: 700; color: var(--navy-900); margin: 0; display: flex; align-items: center; gap: 8px;">
+    <i data-lucide="network" style="width: 20px; color: #2563eb;"></i>
+    فروع المعمل التابعة ({{ branches|length }})
+  </h4>
+</div>
+
+<div class="table-wrap ts-table-wrap">
+  <table class="data-table ts-data-table">
+    <thead>
+      <tr>
+        <th style="width: 50px;">#</th>
+        <th>اسم الفرع</th>
+        <th>العنوان والموقع</th>
+        <th>رقم التليفون</th>
+        <th>مواعيد العمل</th>
+        <th style="width: 140px; text-align: center;">الإجراءات</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for branch in branches %}
+      <tr>
+        <td><span class="ts-id-chip">#{{ branch.id }}</span></td>
+        <td>
+          <div class="ts-test-name-cell">
+            <div class="ts-test-avatar lb-avatar"><i data-lucide="building-2"></i></div>
+            <strong class="ts-test-name-text">{{ branch.name }}</strong>
+          </div>
+        </td>
+        <td>
+          <span class="ts-lab-tag">
+            <i data-lucide="map-pin"></i>
+            {{ branch.address }}
+          </span>
+        </td>
+        <td>
+          <span style="direction: ltr; display: inline-block;">
+            <i data-lucide="phone" style="width: 13px; vertical-align: middle;"></i>
+            {{ branch.phone_number or '—' }}
+          </span>
+        </td>
+        <td>
+          <span style="font-size: 0.85rem; color: var(--ink-600);">
+            <i data-lucide="clock" style="width: 13px; vertical-align: middle;"></i>
+            {{ branch.working_hours or '—' }}
+          </span>
+        </td>
+        <td style="text-align: center;">
+          <div style="display: flex; gap: 6px; justify-content: center;">
+            <a href="{{ url_for('laboratory.edit_branch', branch_id=branch.id) }}" class="btn btn-outline btn-sm">
+              <i data-lucide="edit-2"></i> تعديل
+            </a>
+            <form method="POST" action="{{ url_for('laboratory.delete_branch', branch_id=branch.id) }}" onsubmit="return confirm('هل أنت متأكد من حذف هذا الفرع؟');" style="display:inline;">
+              <button type="submit" class="btn btn-outline btn-sm" style="color: var(--danger-color, #dc2626); border-color: #fca5a5;">
+                <i data-lucide="trash-2"></i>
+              </button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="6" style="text-align: center; padding: 48px 20px;">
+          <div class="ts-empty-icon"><i data-lucide="map-pin-off"></i></div>
+          <h4>لا توجد فروع مضافة حالياً</h4>
+          <p style="color: var(--ink-500); margin-bottom: 16px;">ابدأ بإضافة أول فرع من فروع Labcare.</p>
+          <a href="{{ url_for('laboratory.create_branch') }}" class="btn btn-primary">
+            <i data-lucide="plus-circle"></i> إضافة فرع جديد
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+
+name: labcare
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: labcare-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysqldata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - internal
+
+  qdrant:
+    image: qdrant/qdrant:v1.19.0
+    container_name: labcare-qdrant
+    restart: always
+    volumes:
+      - qdrantdata:/qdrant/storage
+    networks:
+      - internal
+
+  web:
+    build: .
+    container_name: labcare-agent
+    restart: always
+    ports:
+      - "127.0.0.1:6170:4500"
+    env_file:
+      - .env
+    volumes:
+      - ./instance:/app/instance
+      - ./static/uploads:/app/static/uploads
+      - ./credentials.json:/app/credentials.json:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+      redis:
+        condition: service_started
+    networks:
+      - internal
+
+  redis:
+    image: redis:7-alpine
+    container_name: labcare-redis
+    restart: always
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    networks:
+      - internal
+
+  redis_worker:
+    build: .
+    container_name: labcare-redis-worker
+    restart: always
+    command: ["python", "-m", "services.messaging.redis_worker"]
+    env_file:
+      - .env
+    volumes:
+      - ./instance:/app/instance
+      - ./static/uploads:/app/static/uploads
+      - ./credentials.json:/app/credentials.json:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - internal
+
+networks:
+  internal:
+    driver: bridge
+
+volumes:
+  mysqldata:
+  qdrantdata:
+  redisdata:

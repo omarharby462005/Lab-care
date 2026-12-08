@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}التحاليل غير المسجلة — Labcare{% endblock %}
+{% block topbar_title %}التحاليل المطلوبة غير المسجلة{% endblock %}
+{% block topbar_sub %}قائمة الفحوصات والتحاليل التي طلبها المرضى ولم تكن مسجلة في قاعدة البيانات{% endblock %}
+
+{% block content %}
+
+<!-- شريط البحث -->
+<div class="search-filter-card" style="margin-bottom: 20px;">
+  <form method="GET" style="display: flex; gap: 12px;">
+    <input type="text" name="search" class="form-control" placeholder="ابحث باسم التحليل أو رقم هاتف المريض..." value="{{ search }}">
+    <button type="submit" class="btn btn-primary"><i data-lucide="search"></i> بحث</button>
+  </form>
+</div>
+
+<!-- جدول التحاليل غير المتوفرة -->
+<div class="table-wrap ts-table-wrap">
+  <table class="data-table ts-data-table">
+    <thead>
+      <tr>
+        <th style="width: 50px;">#</th>
+        <th>اسم التحليل المطلوب</th>
+        <th>رقم هاتف المريض</th>
+        <th>اسم المريض</th>
+        <th>تاريخ الطلب</th>
+        <th style="text-align: center;">إجراء</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in tests %}
+      <tr>
+        <td><span class="ts-id-chip">#{{ item.id }}</span></td>
+        <td>
+          <strong style="color: var(--navy-900); font-size: 0.95rem;">
+            {{ item.test_name }}
+          </strong>
+        </td>
+        <td>
+          <span style="direction: ltr; display: inline-block;">
+            {{ item.phone_number or '—' }}
+          </span>
+        </td>
+        <td>{{ item.patient_name or '—' }}</td>
+        <td style="font-size: 0.85rem; color: var(--ink-500);">
+          {{ item.created_at.strftime('%Y-%m-%d %I:%M %p') }}
+        </td>
+        <td style="text-align: center;">
+          <div style="display: flex; gap: 8px; justify-content: center; align-items: center;">
+            <a href="{{ url_for('test.create_test') }}?name={{ item.test_name }}" class="btn btn-outline btn-sm">
+              <i data-lucide="plus-circle"></i> إضافة للتحاليل
+            </a>
+            <form method="POST" action="{{ url_for('test.delete_missing_test', test_id=item.id) }}" onsubmit="return confirm('هل أنت متأكد من حذف هذا التحليل؟');" style="display: inline;">
+              <button type="submit" class="btn btn-outline btn-sm" style="color: #dc2626; border-color: #fca5a5;">
+                <i data-lucide="trash-2"></i>
+              </button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="6" style="text-align: center; padding: 48px 20px;">
+          <div class="ts-empty-icon"><i data-lucide="check-circle-2"></i></div>
+          <h4>لا توجد تحاليل مفقودة حالياً</h4>
+          <p style="color: var(--ink-500);">أي تحليل يطلبه المريض وغير موجود بالنظام سيتم تسجيله هنا تلقائياً لتقوم بإضافته.</p>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Pagination -->
+{% if pagination and pagination.pages > 1 %}
+<div class="pagination-wrap" style="display: flex; justify-content: center; gap: 8px; margin-top: 20px;">
+  {% for p in pagination.iter_pages() %}
+    {% if p %}
+      <a href="{{ url_for('test.list_missing_tests', page=p, search=search) }}"
+         class="btn btn-sm {% if p == pagination.page %}btn-primary{% else %}btn-outline{% endif %}">
+        {{ p }}
+      </a>
+    {% endif %}
+  {% endfor %}
+</div>
+{% endif %}
+
+{% endblock %}

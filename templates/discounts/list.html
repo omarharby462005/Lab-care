@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}إدارة الخصومات — Labcare{% endblock %}
+{% block topbar_title %}إدارة الخصومات والعروض{% endblock %}
+{% block topbar_sub %}التحكم في نسب الخصم وخصومات التأمين والهيئات للمرضى{% endblock %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: 350px 1fr; gap: 24px; align-items: start;">
+
+  <!-- فورم إضافة خصم جديد -->
+  <div class="section-card">
+    <h3 style="font-size: 1.1rem; margin-bottom: 16px; font-weight: 700;">إضافة خصم جديد</h3>
+    <form method="POST" action="{{ url_for('discounts.create_discount') }}">
+      <div class="form-group" style="margin-bottom: 14px;">
+        <label class="field-label">اسم الخصم / الجهة <span class="required-star">*</span></label>
+        <input type="text" name="name" class="form-control" placeholder="مثال: خصم التأمين الصحي" required>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 14px;">
+        <label class="field-label">نسبة الخصم (%) <span class="required-star">*</span></label>
+        <input type="number" step="0.5" min="1" max="100" name="percentage" class="form-control" placeholder="مثال: 20" required>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 20px;">
+        <label class="field-label">كلمات التفعيل (Trigger)</label>
+        <input type="text" name="trigger_keyword" class="form-control" placeholder="مثال: تأمين, كارت تأمين, نقابة">
+        <small style="color: var(--ink-500); font-size: 0.78rem;">الكلمات التي إذا ذكرها المريض في الشات يتم تطبيق هذا الخصم له تلقائياً.</small>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%;">
+        <i data-lucide="plus-circle"></i> إضافة الخصم
+      </button>
+    </form>
+  </div>
+
+  <!-- جدول الخصومات -->
+  <div class="table-wrap ts-table-wrap">
+    <table class="data-table ts-data-table">
+      <thead>
+        <tr>
+          <th>اسم الخصم</th>
+          <th>النسبة</th>
+          <th>كلمات التفعيل</th>
+          <th>الحالة</th>
+          <th style="width: 140px; text-align: center;">إجراءات</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in discounts %}
+        <tr>
+          <td><strong>{{ d.name }}</strong></td>
+          <td><span class="status-chip active" style="font-weight: 700; font-size: 0.9rem;">{{ d.percentage|int }}%</span></td>
+          <td><span class="ts-lab-tag">{{ d.trigger_keyword or 'تلقائي' }}</span></td>
+          <td>
+            {% if d.is_active %}
+              <span class="status-chip active">مفعل</span>
+            {% else %}
+              <span class="status-chip">معطل</span>
+            {% endif %}
+          </td>
+          <td style="text-align: center;">
+            <div style="display: flex; gap: 6px; justify-content: center;">
+              <form method="POST" action="{{ url_for('discounts.toggle_discount', discount_id=d.id) }}">
+                <button type="submit" class="btn btn-outline btn-sm" title="{{ 'تعطيل' if d.is_active else 'تفعيل' }}">
+                  <i data-lucide="{{ 'power-off' if d.is_active else 'check' }}"></i>
+                </button>
+              </form>
+              <form method="POST" action="{{ url_for('discounts.delete_discount', discount_id=d.id) }}" onsubmit="return confirm('هل أنت متأكد من حذف هذا الخصم؟');">
+                <button type="submit" class="btn btn-outline btn-sm" style="color: #dc2626; border-color: #fca5a5;">
+                  <i data-lucide="trash-2"></i>
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" style="text-align: center; padding: 40px 20px;">
+            <div class="ts-empty-icon"><i data-lucide="percent"></i></div>
+            <h4>لا توجد خصومات مضافة</h4>
+            <p style="color: var(--ink-500);">أضف خصومات التأمين أو الهيئات لتطبيقها تلقائياً مع المرضى في الشات.</p>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+{% endblock %}

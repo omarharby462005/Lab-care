@@ -1,0 +1,391 @@
+analysis,price
+HB,180
+Urine analysis,200
+Stool analysis,200
+Complet Blood Count,350
+Fasting Blood Sugar,150
+PP Blood Sugar,150
+Random Blood Sugar,150
+ESR,300
+Blood Urea,250
+Creatinine,250
+Uric Acid,250
+Cholesterol Total,200
+Triglycerides,200
+HDL-Cholesterol,200
+LDL-Cholesterol,200
+ALT (SGPT),300
+AST (SGOT),300
+GGT,280
+Alk.Phosphatase,280
+Bilirubin (Total),180
+Bilirubin (Direct),180
+Albumin,250
+Globulin,260
+A/G Ratio,300
+Total Protein,200
+Calcium (Total),300
+Calcium (Ionized),300
+Sodium,310
+Potassium,310
+Phosphorus,320
+Chloride,330
+O'Solivan Test,15
+HbA1c,350
+CPK,380
+CK-MB,420
+Troponin I,520
+Troponin T,550
+LDH,560
+FSH,450
+LH,450
+Progesterone,500
+Prolactin,510
+Testosterone (Total),500
+F.Testosterone,510
+Parathormone (PTH),650
+ACTH (Am),500
+Cortisol (Am),400
+Cortisol (Pm),400
+Estradiol (E2),400
+Growth Hormone,440
+DHEA,480
+DHEA-S,480
+17-OH Progestrone,860
+AFP,680
+CEA,760
+CA15.3,610
+CA125,610
+CA19.9,610
+PSA,510
+F.PSA,510
+Magnesium,350
+Multi-Drug Screen Panel,920
+Crabamazepine (Tegretol),650
+Digoxin(Lanoxin),340
+Phenytoin (Epanutin),340
+Bleeding Time,60
+Coagulation Time,60
+PT,250
+PTT,220
+Blood Group,150
+Rh,140
+Iron,300
+Ferritin,400
+Transferrin,490
+TIBC,500
+HCT,120
+WBCs Count,140
+PLTs Count,220
+Reticulocytes,300
+G6PD,480
+Fibrinogen,540
+D-Dimer,660
+Direct Coomb's Test,560
+Indirect Coomb's Test,560
+Albumin/Creatinine Ratio,450
+Total IgE,560
+Herpes Simplex I IgM,670
+Herpes Simplex II IgM,670
+Herpes Simplex I IgG,670
+Herpes Simplex II IgG,670
+CMV IgM,510
+CMV IgG,520
+Rubella IgM,380
+Rubella IgG,380
+Toxoplasma IgM,450
+Toxoplasma IgG,450
+H.Pylori Ag,680
+H.Pylori IgM,450
+H.Pylori IgG,450
+Widal Test,620
+Brucella Test,620
+Schistosomiasis Ag,50
+Schistosomiasis Ab Titre (IHA),45
+Fasciolasis Ab Titre,70
+ASOT,340
+CRP,400
+RF,430
+Rose Waaler,320
+Anti-DNA (d.s),620
+Monospot (Infectious mononucleosis),50
+RPR/VDRL,280
+ANA,600
+Anti-Mitrochondial Ab (AMA),710
+ASMA,730
+LKM Ab,790
+Anti-Sperm Ab (IgM),740
+Anti-Sperm Ab (IgG),620
+Anti-Phospholipid IgM,780
+Anti-Phospholipid IgG,680
+HBsAg,480
+HBsAb,480
+HBcAg,420
+HBeAg,440
+HBeAb,440
+HIV AB,610
+HAV-IgM,510
+HCV-Ab,470
+PCR (HCV-RNA),1600
+EBV-IgG,720
+EBV-IgM,720
+TB-Ab,55
+Pregnancy (Urine),100
+Pregnancy (Serum),200
+Semen Examination,380
+Pus Culture,480
+Urine Culture,460
+Stool Culture,460
+Sputum Culture,510
+Blood Culture,1700
+Glucose Tolerance Curve (GTT),400
+Pathology(Small Specimen),1700
+Pathology(Medium Specimen),2000
+Pathology(Large Specimen),2900
+Tuberculin Test,250
+Urine Specific Gravity,100
+Ceruloplasmin,400
+Osmotic Fragility,200
+Lupus Anticoagulant,660
+Anti-Cardiolipin IgM,650
+Anti-Cardiolipin IgG,650
+Amyloid A,1100
+Anti-Mullerian Hormone (AMH),1300
+TPHA,680
+BUN (Blood Urea Nitrogin),150
+Stone Examination,520
+Ammonia,510
+Tramadole In Urine,390
+Insulin Ab,280
+T-Uptake,45
+Gastrin,450
+Anti-keratin Ab (AKA),70
+Anti-CCP,700
+Calprotectin (Stool),1650
+Calprotectin (Plasma),140
+Amylase,700
+Mariguana,320
+T3,400
+T4,400
+TSH,400
+F.T3,320
+F.T4,320
+Anti-Thyroglobulin-A B,900
+Anti-Peroxidase-Ab,980
+Microalbuminurea (Micral),390
+VMA,320
+BHCG,450
+Anti-SSA (RO),750
+Anti-SSB (LA),750
+Lactoferrin,2100
+HOMA-IR,650
+17-Keto-Steroids,420
+Total Lipids,660
+CD4/CD8,900
+M2PK (Stool),2030
+M2PK (EDTA),600
+Fructoseamine,750
+5-Nucleotidase,540
+Lipase,700
+Pancreatic Amylase,320
+Fructose in Semen,300
+ACTH (Pm),480
+Anti-Sperm Ab (IgA),620
+Anti DNA(LE Cells),40
+Varicella (Chickenpox) IgG,750
+Varicella (Chickenpox) IgM,750
+Zinc,580
+Fecal Occult Blood (FOB),420
+Anti thrombin III,390
+Anti Diuretic hormone,1400
+Anti-RNP,460
+Anti Scl 70,720
+Anti Smooth muscle antibody,480
+Anti Jo1,950
+Anti-gliadin IgA,700
+Anti-gliadin IgG,700
+B2 Microglobulin (Serum),320
+CD2,680
+CD3,1200
+CD4,1200
+CD8,680
+CD16,680
+CD56,680
+IgM,420
+IgG,420
+WBCs & Diffrential Count,160
+Hb Electrophoreses,660
+Creatinine Clearance,320
+PCR for factor V (Leiden Gene Mutation),1850
+PCR for (MTHFR),3600
+Breast Discharge Culture,460
+Eye Culture,460
+Ear Discharge Culture,460
+Pus From Wond Culture,460
+Nasal Swab Culture,460
+Throat Swab Culture,460
+Prostatic Secreation Culture,460
+Vaginal Swab Culture,460
+Conjuntival Swab Culture,460
+Gum Discharge Culture,460
+Synovial Fluid Culture,460
+Semen Culture,460
+Protein Electrophoresis,460
+Prostatic Discharge Examination,350
+Bilirubin In Urine,160
+HDV-Ag,300
+PCR for CMV,450
+PCR for EBV,450
+PCR for Alpha-globin Gene Mutation,500
+PCR for Beta-globin Gene Mutation,500
+PCR for Chromosome Y micro-deletion,600
+PCR for (CFTR),700
+PCR for (FMF),470
+PCR for Prothrombin Gene Mutation,250
+PCR for HBV,300
+PCR for (21-B,600
+PCR for (TPMT),500
+PCR for Cytochrome (CYP2C19),500
+PCR for Cytochrome (CYP2D6),500
+PCR for HLA-B51,200
+PCR for HLA-B57,200
+PCR for HLA-DQ2 / DQ8,850
+PCR for JAK II (V617F)Gene Mutation Quantitative,500
+PCR for PMRARA,1000
+PCR for toxoplasma gondii,500
+NK cells,200
+Androstenedione,120
+DHT,150
+Estriol (E3),200
+Inhibin A,500
+Inhibin B,500
+5-HIAA,890
+Acid Phosphatase,30
+AFP-L3,450
+Ca 242,140
+Ca 72.4,140
+Ca- 50,500
+Calcitonin,260
+Chromogranin A,200
+CYFRA 21,150
+NMP-22,400
+NSE (neuron specific enulase),150
+Pro-GRP,500
+PIVKA II (protein-induced vitamin K antagonist II),600
+Prostatic acid phosphatase (mass),55
+SCC Ag (Squamous cell carcinoma Antigen),400
+Thyroglobulin,570
+Acetylcholine Receptor Ab,1600
+AMA (Antimitochondrial Antibody),1100
+Anti- DFS-70,300
+Anti-Myeloperoxidas e,150
+Anti-Proteinase-3,150
+Anti-Asialoglycoprot ein receptor ( ASGPR)( IgG),220
+Anti-Intrinsic Factor (Ab) (IgG),220
+Anti-Saccharomyces cerevisiae Ab (ASCA-IgA),720
+Anti-Saccharomyces cerevisiae Ab (ASCA-IgG),120
+Anti-Canalicular Ab,100
+Anti-Desmoglein-1 IgG,550
+Anti-Desmoglein-3 IgG,550
+Anti- DGP,200
+Anti-GBM,120
+Anti-GAD,400
+Anti-Histones Ab,150
+Anti-Islet cell Ab (Anti ICA),800
+Anti-MCV,1200
+Anti-Neuronal-Ab,320
+Anti-Perinuclear factor (APF),70
+Anti-Reticulin Ab,100
+Anti-Ribosomal RNA,440
+Anti-Smith (Anti-Sm),500
+Anti-Striated muscle antibodies,150
+Anti-topo-I/Scl-70,150
+B2-Glycoprotein IgG,680
+B2-Glycoprotein IgM,680
+Casein IgG,150
+C-reactive protein (Nephlometric quantitative),90
+Endomysial Ab. (EMA),80
+Gluten IgG,150
+LCA-Ab,220
+Ovary-Ab,220
+Rheumatoid factor (Nephlometric quantitative),20
+Thyroid Anti-Microsomal Ab,450
+Tissue transglutaminase (IgA),600
+Tissue transglutaminase (IgG),600
+Valproic acid (Depakene ),200
+Lithium,200
+Methotrexate,340
+Sirolimus (Rapamune),350
+Cyclosporin (Sandimmune),680
+Tacrolimus,325
+Vancomycin,325
+Theophylline,220
+Tricyclic antidepressants (TCA),70
+Phencyclidine (PCP),70
+Activated Protein-C resistance,150
+Alpha-1-antitrypsin (Serum),350
+Alpha-1-antitrypsin (Stool),350
+Anti-Thrombin III,70
+Bence Jonce protein,180
+C1-esterase inhibitor,1100
+Cold agglutinins,70
+Complement 3 (C3),320
+Complement 4 (C4),320
+Complement haemolytic dose – 50 (CH50),270
+Cryoglobulin,50
+Erythropoietin (EPO),1500
+Factor II,120
+Factor V,120
+Factor VII,120
+Factor VIII,120
+Factor XI,120
+Factor XIII,120
+Folic acid (Serum),1200
+Folic acid (RBCs),150
+Free Protein S,150
+Ham's test,60
+Haptoglobin,70
+Homocysteine,700
+Protein C,680
+Protein S,680
+Phenyl Ketonuria (PKU),80
+Sickling test,40
+Soluble transferrin,100
+Thrombin time,330
+Vitamin D,1500
+Vitamin-B12,1500
+Von-Willebrand factor (activity),400
+Von-Willebrand factor (concentration),400
+Angiotensin converting Enzyme (ACE),8
+Lactate,300
+Bone Alkaline,150
+Osteocalcin,120
+Aldosterone,700
+Renin activity,200
+Catecholamines ( blood ),400
+Catecholamines ( urine),400
+Leptin,100
+Fib-4,60
+Apolipoprotein A 1,650
+Apolipoprotein B,650
+Lipoprotein (a),520
+Bile acids,150
+Citrate in urine,200
+Dysmorphic RBCs,50
+eGFR,300
+Urea clearance,280
+Bicarbonate,410
+Copper,240
+Pancreatic elastase,370
+Pro-BNP,250
+Reducing substances,30
+Acrosin activity,150
+Alpha – glucosidase,100
+Hypo-osmotic swelling test (hos test),50
+Mar test (Direct ),80
+Mar test (Indirect ),130
+Peroxidase test (leuco screen),70
+Vital stain (Eosin-nigrosin test),80
+DNA Fragmentation Index (DFI),550
+Stone Analysis,45
+Cortisol,380
