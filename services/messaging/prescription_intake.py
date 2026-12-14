@@ -252,7 +252,19 @@ def extract_prescription_payload(image_bytes: bytes, message, page) -> dict:
             )
         except Exception as summary_err:
             logger.exception("[prescription_intake] Production summary logging failed: %s", summary_err)
-
+        if ocr_result.is_offer_or_bundle:
+            return {
+                "mode": "agent",
+                "text": "",
+                "ocr_usage": ocr_usage,
+                "image_result": {
+                    "status": "flyer",
+                    "offers": [
+                        {"name": offer.name, "price": offer.price}
+                        for offer in ocr_result.offers
+                    ],
+                },
+            }
                 # Step A: Classification check (not a prescription / spam)
         if not ocr_result.is_prescription:
             payload = _handle_non_prescription(message, ocr_usage)

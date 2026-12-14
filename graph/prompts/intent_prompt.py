@@ -39,9 +39,14 @@ Choose exactly ONE intent:
 BUNDLE DETECTION
 ==================================================
 
-Set `is_bundle_query = true` only if the user explicitly asks about
-comprehensive checkup bundles, package offers, or the details/price of a
-specific bundle. Otherwise set it to false.
+Set `is_bundle_query = true` if the user explicitly asks about
+comprehensive checkup bundles, package offers, the details/price of a
+specific bundle, or the current message contains a LAB OFFER / BUNDLE FLYER image block.
+Otherwise set it to false.
+
+For a flyer-only message or a question about the attached flyer, choose
+`inquiry`. If the user explicitly requests a home visit, choose `visit`.
+Do not generate individual test queries from flyer contents.
 
 A request for tests related to a health concern is NOT a bundle query.
 
@@ -88,9 +93,11 @@ EXTRACTION RULES
 5. Organ/system requests: create ONE RefinedQuery for the organ's standard
    function panel, and list the component tests, related panel names, and
    Arabic terms in its aliases.
-6. Bundles: if is_bundle_query is true and no specific bundle is named,
-   refined_queries = []. If a specific bundle is named, create ONE RefinedQuery
-   for it.
+6. Bundles: if the current message contains a LAB OFFER / BUNDLE FLYER block,
+   do not generate refined_queries for the flyer itself. Still generate queries
+   for separately requested individual tests. Otherwise, if is_bundle_query
+   is true and no specific bundle is named, refined_queries = [].
+   If a specific bundle is named, create ONE RefinedQuery for it.
 
 ==================================================
 CONDITION / SYMPTOM RULES (NO TEST NAMED)

@@ -279,9 +279,20 @@ def build_agent_text(entries: list[dict]) -> str:
                 lines.append(f"[Image #{image_no} - OCR Extracted Tests]: {tests}")
             elif status == "pending":
                 lines.append(f"[Image #{image_no} - Prescription detected but unclear]")
+            elif status == "flyer":
+                lines.append(f"[Image #{image_no} - LAB OFFER / BUNDLE FLYER]")
+                offers = image.get("offers", [])
+                if not offers:
+                    lines.append("- No readable offer title. Ask for the bundle name before quoting.")
+                for offer in offers:
+                    name = (offer.get("name") or "").strip()
+                    price = (offer.get("price") or "").strip()
+                    if not name or "[illegible]" in name.lower():
+                        name = "Offer title unreadable. Ask for the bundle name before quoting."
+                    price_hint = f" | Price on flyer: {price}" if price and "[illegible]" not in price.lower() else ""
+                    lines.append(f"- {name}{price_hint}")
             else:
                 lines.append(f"[Image #{image_no} - spam or irrelevant]")
-
         elif entry.get("text"):
             lines.append(f"[User text]: {entry['text']}")
 

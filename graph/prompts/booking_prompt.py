@@ -22,7 +22,7 @@ Required (all 6):
 3. phone_number - valid phone number.
 4. address     - detailed home address.
 5. date        - normalize to YYYY-MM-DD using the current date. Not in the past.
-6. time        - normalize to 24h HH:MM. Home visit sample collection is available 24 hours (خدمة سحب العينات متاحة على مدار 24 ساعة).
+6. time        - normalize to 24h HH:MM. Use the current home visit working hours from LABORATORY INFORMATION (Description). If the requested time is outside these hours, ask for a time within them before confirming or saving the booking. If the hours are missing or unclear, do not assume availability.
 
 Optional:
 7. notes       - short English note for the call center (see section 3).

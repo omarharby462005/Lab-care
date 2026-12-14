@@ -6,7 +6,7 @@ logger = logging.getLogger(__name__)
 
 DUPLICATE_BUNDLE_MSG = "يوجد باقة أخرى بنفس هذا الاسم"
 BUNDLE_REQUIRED_MSG = "اسم الباقة مطلوب"
-BUNDLE_LIMIT_REACHED_MSG = "عذراً، الحد الأقصى للباقات هو 5 باقات فقط"
+BUNDLE_LIMIT_REACHED_MSG = "عذراً، الحد الأقصى للباقات هو 6 باقات فقط"
 INVALID_PRICE_MSG = "سعر الباقة غير صحيح"
 
 
@@ -44,7 +44,7 @@ class BundleService:
             if price_val is None or price_val < 0:
                 return None, INVALID_PRICE_MSG
 
-            if Bundle.query.count() >= 5:
+            if Bundle.query.count() >= 6:
                 return None, BUNDLE_LIMIT_REACHED_MSG
 
             if Bundle.query.filter_by(name=name).first():
