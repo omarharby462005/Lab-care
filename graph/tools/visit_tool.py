@@ -21,10 +21,10 @@ class SaveVisitResult:
 def save_visit_tool(
     name: str,
     phone_number: str,
-    address: str,
     details: str,
-    date: str,
-    time: str,
+    address: Optional[str] = None,
+    date: Optional[str] = None,
+    time: Optional[str] = None,
     comes_from: str = "WhatsApp",
     secondary_phone_number: Optional[str] = None,
 ) -> SaveVisitResult:

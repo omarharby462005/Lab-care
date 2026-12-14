@@ -10,6 +10,7 @@ from models.models import Booking, Status, db
 from services.domain.ticket_service import generate_booking_img
 from utils.text_utils import make_reference_id
 from utils.excel_utils import format_excel_sheet
+from utils.timeutils import now_local
 
 logger = logging.getLogger(__name__)
 
@@ -137,11 +138,11 @@ class BookingService:
         self,
         name: str,
         phone: str,
-        date: str,
+        date: str | None,
         details: str,
         comes_from: str,
-        time: str,
-        address: str,
+        time: str | None,
+        address: str | None,
         secondary_phone_number: str | None = None,
     ) -> BookingSaveResult:
         """
@@ -149,10 +150,33 @@ class BookingService:
 
         Reference ID collisions are handled by the database constraint and re-raised.
         """
+        name = (name or "").strip()
+        if not name:
+            raise ValueError("الاسم مطلوب لإتمام الحجز.")
+        details = (details or "").strip()
+        if not details:
+            raise ValueError("التحاليل المطلوبة أو الباقة مطلوبة لإتمام الحجز.")
         phone = (phone or "").strip()
         if not phone:
             raise ValueError("رقم الهاتف الأساسي مطلوب لإتمام الحجز.")
         secondary_phone_number = (secondary_phone_number or "").strip() or None
+        address = (address or "").strip() or None
+        date = (date or "").strip() or None
+        time = (time or "").strip() or None
+        if date:
+            try:
+                visit_date = datetime.strptime(date, "%Y-%m-%d").date()
+            except ValueError:
+                raise ValueError("تاريخ الزيارة غير صحيح.") from None
+            if visit_date.isoformat() != date or visit_date < now_local().date():
+                raise ValueError("تاريخ الزيارة غير صحيح.")
+        if time:
+            try:
+                visit_time = datetime.strptime(time, "%H:%M").time()
+            except ValueError:
+                raise ValueError("وقت الزيارة غير صحيح.") from None
+            if visit_time.strftime("%H:%M") != time:
+                raise ValueError("وقت الزيارة غير صحيح.")
 
         reference_id = make_reference_id()
 

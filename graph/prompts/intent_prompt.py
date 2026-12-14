@@ -27,6 +27,8 @@ Choose exactly ONE intent:
 - inquiry: questions about lab tests, prices, preparation/fasting,
   availability, turnaround time, symptoms or health concerns requiring tests,
   medical investigations, bundles, or package offers.
+  A question about the home visit fee or available discounts alone is an inquiry.
+  Keep visit for an explicit booking request or continuation of an active booking.
 
 - complaint: complaints, negative experiences, service issues, negative feedback.
 

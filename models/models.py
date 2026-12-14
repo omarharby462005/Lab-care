@@ -128,7 +128,7 @@ class Booking(db.Model):
     booking_time = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc)) # Timestamp of when the booking was saved to DB
     time = db.Column(db.String(20), nullable=True) # Specific time requested by the user for the booking
     comes_from = db.Column(db.String(100)) # Source platform (e.g., WhatsApp, Facebook)
-    address = db.Column(db.String(255), nullable=False) # Address of the user or patient
+    address = db.Column(db.String(255), nullable=True) # Address of the user or patient
 
 
 class Inquiry(db.Model):

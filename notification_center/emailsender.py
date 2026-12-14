@@ -229,10 +229,10 @@ def send_visit_confirmation_email(
             f"Patient Name: {name}\n"
             f"Phone: {phone}\n"
             f"{secondary_phone_line}"
-            f"Address: {address}\n"
+            f"Address: {address or 'To be arranged by customer service'}\n"
             f"Lab Tests: {details}\n"
-            f"Date: {date}\n"
-            f"Time: {time}\n"
+            f"Date: {date or 'To be arranged by customer service'}\n"
+            f"Time: {time or 'To be arranged by customer service'}\n"
             f"Source: {comes_from}\n"
         )
         subject = f"New Home Visit Booking - #{reference_id}"

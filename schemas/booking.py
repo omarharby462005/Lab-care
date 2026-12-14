@@ -14,7 +14,7 @@ class VisitReply(BaseModel):
        description=(
         "The natural language reply to send back to the patient. "
         "Egyptian Arabic by default, matching the patient's language/tone. "
-        "Ask for missing booking fields one at a time. "
+        "Ask for all missing required booking fields together. Ask for missing optional information once without blocking confirmation. "
         "NEVER invent or assume missing booking data."
           ),
     )

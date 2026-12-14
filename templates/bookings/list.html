@@ -148,7 +148,7 @@
         <td>
           <div style="font-size: 0.84rem;">
             <div style="font-weight: 700; color: var(--navy-900);"><i data-lucide="calendar" style="width:13px;height:13px;vertical-align:-2px;"></i> {{ b.date or '—' }}</div>
-            {% if b.time %}<div style="color: var(--ink-500);"><i data-lucide="clock" style="width:12px;height:12px;vertical-align:-2px;"></i> {{ b.time }}</div>{% endif %}
+            <div style="color: var(--ink-500);"><i data-lucide="clock" style="width:12px;height:12px;vertical-align:-2px;"></i> {{ b.time or '—' }}</div>
           </div>
         </td>
         <td>

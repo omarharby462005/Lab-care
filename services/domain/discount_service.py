@@ -55,8 +55,9 @@ class DiscountService:
 
             lines = ["Active dynamic discounts:"]
             for d in active_discounts:
-                keyword_hint = f" (Trigger when patient mentions: {d.trigger_keyword})" if d.trigger_keyword else ""
-                lines.append(f"- {d.name}: {int(d.percentage)}%{keyword_hint}")
+                keyword = (d.trigger_keyword or "").strip()
+                keyword_hint = f" (Trigger when patient mentions: {keyword})" if keyword else " (General discount; no trigger required)"
+                lines.append(f"- {d.name}: {d.percentage}%{keyword_hint}")
 
             return "\n".join(lines)
         except Exception:
